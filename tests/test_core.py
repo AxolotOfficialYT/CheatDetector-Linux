@@ -291,6 +291,64 @@ class RatingTests(unittest.TestCase):
         self.assertEqual(len(state["Findings"]), 3)
 
 
+class LanguageTests(unittest.TestCase):
+    def test_polish_switch(self):
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+
+        app = QApplication.instance() or QApplication([])
+        from cheatdetector.ui.main_window import MainWindow
+
+        w = MainWindow()
+        try:
+            self.assertEqual(w.export_btn.text(), "Export CSV")
+            self.assertEqual(w.tabs.tabText(0), "Findings")
+            self.assertEqual(w.table.horizontalHeaderItem(0).text(), "SEV")
+            w.lang_box.setCurrentIndex(1)
+            self.assertEqual(w.export_btn.text(), "Eksportuj CSV")
+            self.assertEqual(w.scan_btn.text(), "Skanuj")
+            self.assertEqual(w.tabs.tabText(0), "Ustalenia")
+            self.assertEqual(w.tabs.tabText(1), "Aktywność")
+            self.assertEqual(w.table.horizontalHeaderItem(0).text(), "POZIOM")
+            self.assertEqual(w.filter_box.itemText(0), "Wszystkie poziomy")
+            self.assertIn("Gotowe", w.status_text.text())
+            w._add_ui_finding(
+                {
+                    "Severity": "Critical",
+                    "Weight": 95,
+                    "Category": "Injection",
+                    "Title": "Test",
+                    "Evidence": "ev",
+                    "Source": "x",
+                    "Path": "",
+                    "Time": "00:00:00",
+                }
+            )
+            self.assertEqual(w.table.item(0, 0).text(), "Krytyczny")
+            self.assertEqual(w.table.item(0, 2).text(), "Wstrzyknięcie")
+            w._set_risk("Critical", 95)
+            self.assertEqual(w.risk_text.text(), "Krytyczne (95)")
+            w._set_count(
+                "summary",
+                summary={
+                    "Total": 1,
+                    "Critical": 1,
+                    "High": 0,
+                    "Medium": 0,
+                    "Low": 0,
+                    "Seconds": 3,
+                },
+            )
+            self.assertIn("krytyczne: 1", w.count_text.text())
+            w.lang_box.setCurrentIndex(0)
+            self.assertEqual(w.table.item(0, 0).text(), "Critical")
+            self.assertEqual(w.table.item(0, 2).text(), "Injection")
+            self.assertEqual(w.risk_text.text(), "Critical (95)")
+            app.processEvents()
+        finally:
+            w.close()
+
+
 class ZipHelperTests(unittest.TestCase):
     def test_open_zip_and_entry(self):
         with tempfile.TemporaryDirectory() as d:

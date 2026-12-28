@@ -56,6 +56,186 @@ _RISK_COLORS = {
     "Clean": ("#BEE3C8", "#1F5A33"),
 }
 
+_STRINGS = {
+    "en": {
+        "subtitle": "Local artefact, process and memory review",
+        "author": "by Frisky (Discord: axolotl_officialyt) & Opencode",
+        "admin_root": "Running as root - deep recovery on",
+        "admin_user": "Not root - deep recovery off",
+        "export_csv": "Export CSV",
+        "results_folder": "Results folder",
+        "sec_target": "TARGET",
+        "lbl_launcher": "Launcher",
+        "lbl_instance": "Instance / version",
+        "lbl_gamedir": "Game directory",
+        "lbl_process": "Running process",
+        "refresh": "Refresh",
+        "sec_checks": "CHECKS",
+        "chk_instance": "Game directory, logs, mods, version JSON",
+        "chk_process": "Process command line and loaded modules",
+        "chk_memory": "Memory signature scan",
+        "chk_deep": "Deep memory strings (slow, noisy)",
+        "chk_histogram": "Class histogram (slow)",
+        "chk_ntfs": "Deleted-file recovery (Trash, open files)",
+        "tip_ntfs": "Trash metadata, unlinked files still held open by processes; all-user and deleted-inode view when running as root",
+        "chk_full_mft": "Full ext deleted-inode scan (root, slow)",
+        "tip_full_mft": "Runs debugfs lsdel on mounted ext2/3/4 filesystems (requires root)",
+        "chk_prefetch": "Shell and recent-file history",
+        "chk_loose": "Downloads, Temp, Desktop, archives",
+        "scan": "Scan",
+        "cancel": "Cancel",
+        "note": "Everything runs locally. Findings are advisory - review before acting.",
+        "risk_title": "RISK",
+        "filter": [
+            "All severities",
+            "Low and worse",
+            "Medium and worse",
+            "High and worse",
+            "Critical only",
+            "Info only",
+        ],
+        "tab_findings": "Findings",
+        "tab_activity": "Activity",
+        "cols": ["SEV", "W", "CATEGORY", "FINDING", "EVIDENCE", "SOURCE"],
+        "sev": {
+            "Critical": "Critical",
+            "High": "High",
+            "Medium": "Medium",
+            "Low": "Low",
+            "Info": "Info",
+        },
+        "cat": {},
+        "risk": {
+            "Critical": "Critical",
+            "High": "High",
+            "Medium": "Medium",
+            "Low": "Low",
+            "Clean": "Clean",
+            "Unknown": "Unknown",
+            "Running": "scanning",
+        },
+        "launcher_custom": "Custom folder...",
+        "dialog_pick_title": "Select the Minecraft game directory - the folder that contains logs/ and mods/",
+        "dialog_nothing_title": "Nothing to scan",
+        "dialog_nothing_text": "Pick a game directory or a running Minecraft process first.",
+        "export_title": "Export",
+        "export_empty": "Nothing to export yet.",
+        "export_failed": "Export failed",
+        "count_none": "Ready - no scan yet",
+        "count_scanning": "Scanning...",
+        "count_summary": "{total} findings - {critical} critical - {high} high - {medium} medium - {low} low - {sec}s",
+        "count_plain": "{n} finding(s)",
+        "status_ready_root": "Ready (root)",
+        "status_ready_limited": "Ready (limited - run as root for full deleted-file recovery)",
+        "status_custom": "Custom game directory: {path}",
+        "status_custom_hint": "Custom: press Browse to pick the folder that contains logs/ and mods/",
+        "status_game_dir": "Game directory: {path}",
+        "status_procs": "Found {n} java process(es)",
+        "status_target": "Targeting PID {pid}",
+        "status_starting": "Starting scan...",
+        "status_start_failed": "Could not start job: {err}",
+        "status_complete": "Scan complete",
+        "status_cancelled": "Scan cancelled",
+    },
+    "pl": {
+        "subtitle": "Lokalny przegląd plików, procesów i pamięci",
+        "author": "od Frisky (Discord: axolotl_officialyt) & Opencode",
+        "admin_root": "Root - pełne odzyskiwanie włączone",
+        "admin_user": "Brak roota - pełne odzyskiwanie wyłączone",
+        "export_csv": "Eksportuj CSV",
+        "results_folder": "Folder wyników",
+        "sec_target": "CEL",
+        "lbl_launcher": "Launcher",
+        "lbl_instance": "Instancja / wersja",
+        "lbl_gamedir": "Katalog gry",
+        "lbl_process": "Działający proces",
+        "refresh": "Odśwież",
+        "sec_checks": "SPRAWDZANIE",
+        "chk_instance": "Katalog gry, logi, mody, JSON wersji",
+        "chk_process": "Linia poleceń procesu i moduły",
+        "chk_memory": "Skanowanie pamięci (sygnatury)",
+        "chk_deep": "Głębokie skanowanie pamięci (wolne)",
+        "chk_histogram": "Histogram klas (wolny)",
+        "chk_ntfs": "Odzyskiwanie usuniętych plików",
+        "tip_ntfs": "Metadane Kosza i pliki usunięte, ale wciąż otwarte przez procesy; pełny widok wszystkich użytkowników i inodów po uruchomieniu jako root",
+        "chk_full_mft": "Pełny skan usuniętych inodów (root)",
+        "tip_full_mft": "Uruchamia debugfs lsdel na zamontowanych systemach plików ext2/3/4 (wymaga roota)",
+        "chk_prefetch": "Historia powłoki i ostatnich plików",
+        "chk_loose": "Pobrane, Temp, Pulpit, archiwa",
+        "scan": "Skanuj",
+        "cancel": "Anuluj",
+        "note": "Wszystko działa lokalnie. Ustalenia mają charakter pomocniczy - zweryfikuj je przed działaniem.",
+        "risk_title": "RYZYKO",
+        "filter": [
+            "Wszystkie poziomy",
+            "Niskie i wyższe",
+            "Średnie i wyższe",
+            "Wysokie i wyższe",
+            "Tylko krytyczne",
+            "Tylko informacyjne",
+        ],
+        "tab_findings": "Ustalenia",
+        "tab_activity": "Aktywność",
+        "cols": ["POZIOM", "WAGA", "KATEGORIA", "USTALENIE", "DOWÓD", "ŹRÓDŁO"],
+        "sev": {
+            "Critical": "Krytyczny",
+            "High": "Wysoki",
+            "Medium": "Średni",
+            "Low": "Niski",
+            "Info": "Informacja",
+        },
+        "cat": {
+            "Mod": "Mod",
+            "Agent": "Agent",
+            "Injection": "Wstrzyknięcie",
+            "Memory": "Pamięć",
+            "Config": "Konfiguracja",
+            "ResourcePack": "Paczka zasobów",
+            "Log": "Dziennik",
+            "Crash": "Awaria",
+            "Module": "Moduł",
+            "Info": "Info",
+            "DeletedFile": "Usunięty plik",
+            "Execution": "Historia",
+            "File": "Plik",
+            "Archive": "Archiwum",
+            "Process": "Proces",
+            "Executable": "Plik wykonywalny",
+        },
+        "risk": {
+            "Critical": "Krytyczne",
+            "High": "Wysokie",
+            "Medium": "Średnie",
+            "Low": "Niskie",
+            "Clean": "Czyste",
+            "Unknown": "Nieznane",
+            "Running": "skanowanie",
+        },
+        "launcher_custom": "Własny folder...",
+        "dialog_pick_title": "Wybierz katalog gry w Minecraft - folder zawierający logs/ i mods/",
+        "dialog_nothing_title": "Brak celu skanowania",
+        "dialog_nothing_text": "Najpierw wybierz katalog gry lub działający proces Minecraft.",
+        "export_title": "Eksport",
+        "export_empty": "Nie ma jeszcze czego wyeksportować.",
+        "export_failed": "Eksport nie powiódł się",
+        "count_none": "Gotowe - brak skanowania",
+        "count_scanning": "Skanowanie...",
+        "count_summary": "Ustalenia: {total} (krytyczne: {critical}, wysokie: {high}, średnie: {medium}, niskie: {low}) - {sec}s",
+        "count_plain": "Ustalenia: {n}",
+        "status_ready_root": "Gotowe (root)",
+        "status_ready_limited": "Gotowe (ograniczone - uruchom jako root, aby włączyć pełne odzyskiwanie)",
+        "status_custom": "Niestandardowy katalog gry: {path}",
+        "status_custom_hint": "Niestandardowy: kliknij ..., aby wybrać folder zawierający logs/ i mods/",
+        "status_game_dir": "Katalog gry: {path}",
+        "status_procs": "Znaleziono procesy Java: {n}",
+        "status_target": "Wybrany proces PID: {pid}",
+        "status_starting": "Uruchamianie skanowania...",
+        "status_start_failed": "Nie udało się uruchomić zadania: {err}",
+        "status_complete": "Skanowanie zakończone",
+        "status_cancelled": "Skanowanie anulowane",
+    },
+}
+
 
 def _stylesheet():
     return f"""
@@ -185,6 +365,13 @@ class MainWindow(QMainWindow):
         self.worker_thread = None
         self.cancel_event = None
         self.scan_worker_done = False
+        self.lang = "en"
+        self._risk_state = None
+        self._count_state = ("none", {})
+        self._status_state = (
+            "status_ready_root" if self.is_admin else "status_ready_limited",
+            {},
+        )
 
         self._build_ui()
 
@@ -196,13 +383,8 @@ class MainWindow(QMainWindow):
         self._populate_launchers()
         self._update_instances()
         self._update_processes()
-
-        self.count_text.setText("Ready - no scan yet")
-        self.status_text.setText(
-            "Ready (root)"
-            if self.is_admin
-            else "Ready (limited - run as root for full deleted-file recovery)"
-        )
+        self._apply_language()
+        self.lang_box.currentIndexChanged.connect(self._on_language_changed)
 
     # ------------------------------------------------------------ UI build
     def _build_ui(self):
@@ -245,15 +427,22 @@ class MainWindow(QMainWindow):
         titles.setSpacing(0)
         title = QLabel("CheatDetector")
         title.setObjectName("TitleLabel")
-        subtitle = QLabel("Local artefact, process and memory review")
-        subtitle.setObjectName("SubtitleLabel")
-        author = QLabel("by Frisky (Discord: axolotl_officialyt) & Opencode")
-        author.setObjectName("AuthorLabel")
+        self.subtitle_label = QLabel("Local artefact, process and memory review")
+        self.subtitle_label.setObjectName("SubtitleLabel")
+        self.author_label = QLabel("by Frisky (Discord: axolotl_officialyt) & Opencode")
+        self.author_label.setObjectName("AuthorLabel")
         titles.addWidget(title)
-        titles.addWidget(subtitle)
-        titles.addWidget(author)
+        titles.addWidget(self.subtitle_label)
+        titles.addWidget(self.author_label)
         lay.addLayout(titles)
         lay.addStretch(1)
+
+        self.lang_box = QComboBox()
+        self.lang_box.setFixedWidth(86)
+        self.lang_box.addItems(["English", "Polski"])
+        self.lang_box.setToolTip("Language / Język")
+        lay.addWidget(self.lang_box)
+        lay.addSpacing(8)
 
         self.admin_badge = QFrame()
         self.admin_badge_layout = QHBoxLayout(self.admin_badge)
@@ -304,18 +493,22 @@ class MainWindow(QMainWindow):
         v.setContentsMargins(16, 4, 16, 16)
         v.setSpacing(0)
 
-        v.addWidget(self._section_label("TARGET"))
+        self.sec_target = self._section_label("TARGET")
+        v.addWidget(self.sec_target)
 
-        v.addWidget(self._field_label("Launcher"))
+        self.lbl_launcher = self._field_label("Launcher")
+        v.addWidget(self.lbl_launcher)
         self.launcher_box = QComboBox()
         v.addWidget(self.launcher_box)
 
-        v.addWidget(self._field_label("Instance / version"))
+        self.lbl_instance = self._field_label("Instance / version")
+        v.addWidget(self.lbl_instance)
         self.instance_box = QComboBox()
         self.instance_box.setEditable(True)
         v.addWidget(self.instance_box)
 
-        v.addWidget(self._field_label("Game directory"))
+        self.lbl_gamedir = self._field_label("Game directory")
+        v.addWidget(self.lbl_gamedir)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(6)
@@ -329,7 +522,8 @@ class MainWindow(QMainWindow):
         row.addWidget(self.browse_btn)
         v.addLayout(row)
 
-        v.addWidget(self._field_label("Running process"))
+        self.lbl_process = self._field_label("Running process")
+        v.addWidget(self.lbl_process)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(6)
@@ -340,7 +534,8 @@ class MainWindow(QMainWindow):
         row.addWidget(self.refresh_proc)
         v.addLayout(row)
 
-        v.addWidget(self._section_label("CHECKS"))
+        self.sec_checks = self._section_label("CHECKS")
+        v.addWidget(self.sec_checks)
 
         self.chk_instance = QCheckBox(
             "Game directory, logs, mods, version JSON"
@@ -402,13 +597,13 @@ class MainWindow(QMainWindow):
         btn_row.addWidget(self.cancel_btn)
         v.addLayout(btn_row)
 
-        note = QLabel(
+        self.note_label = QLabel(
             "Everything runs locally. Findings are advisory - review before acting."
         )
-        note.setObjectName("MutedNote")
-        note.setWordWrap(True)
-        note.setContentsMargins(0, 12, 0, 0)
-        v.addWidget(note)
+        self.note_label.setObjectName("MutedNote")
+        self.note_label.setWordWrap(True)
+        self.note_label.setContentsMargins(0, 12, 0, 0)
+        v.addWidget(self.note_label)
 
         v.addStretch(1)
         scroll.setWidget(inner)
@@ -440,9 +635,9 @@ class MainWindow(QMainWindow):
         rb = QHBoxLayout(self.risk_badge)
         rb.setContentsMargins(10, 5, 10, 5)
         rb.setSpacing(0)
-        risk_title = QLabel("RISK")
-        risk_title.setObjectName("RiskTitle")
-        rb.addWidget(risk_title)
+        self.risk_title = QLabel("RISK")
+        self.risk_title.setObjectName("RiskTitle")
+        rb.addWidget(self.risk_title)
         rb.addSpacing(6)
         self.risk_text = QLabel("-")
         self.risk_text.setObjectName("RiskText")
@@ -560,17 +755,126 @@ class MainWindow(QMainWindow):
         self.table.setColumnWidth(3, c3)
         self.table.setColumnWidth(4, rest - c3)
 
+    # ------------------------------------------------------------ i18n
+    def _t(self, key, **kwargs):
+        val = _STRINGS[self.lang][key]
+        if kwargs:
+            try:
+                return val.format(**kwargs)
+            except (KeyError, IndexError, ValueError):
+                return val
+        return val
+
+    def _display_severity(self, sev):
+        sev = str(sev or "")
+        return _STRINGS[self.lang]["sev"].get(sev, sev)
+
+    def _display_category(self, cat):
+        cat = str(cat or "")
+        if self.lang == "en":
+            return cat
+        return _STRINGS["pl"]["cat"].get(cat, cat)
+
+    def _display_risk(self, risk):
+        risk = str(risk or "")
+        return _STRINGS[self.lang]["risk"].get(risk, risk)
+
+    def _set_status(self, key, **kwargs):
+        self._status_state = (key, kwargs)
+        self._render_status()
+
+    def _render_status(self):
+        key, kw = self._status_state
+        if key == "raw":
+            self.status_text.setText(kw.get("text", ""))
+        else:
+            self.status_text.setText(self._t(key, **kw))
+
+    def _set_count(self, kind, **kwargs):
+        self._count_state = (kind, kwargs)
+        self._render_count()
+
+    def _render_count(self):
+        kind, kw = self._count_state
+        if kind == "summary":
+            s = kw.get("summary", {})
+            self.count_text.setText(
+                self._t(
+                    "count_summary",
+                    total=s.get("Total", 0),
+                    critical=s.get("Critical", 0),
+                    high=s.get("High", 0),
+                    medium=s.get("Medium", 0),
+                    low=s.get("Low", 0),
+                    sec=s.get("Seconds", 0),
+                )
+            )
+        elif kind == "plain":
+            self.count_text.setText(self._t("count_plain", n=kw.get("n", 0)))
+        else:
+            self.count_text.setText(self._t("count_" + kind))
+
+    def _on_language_changed(self, idx):
+        self.lang = "pl" if idx == 1 else "en"
+        self._apply_language()
+
+    def _apply_language(self):
+        t = self._t
+        self.subtitle_label.setText(t("subtitle"))
+        self.author_label.setText(t("author"))
+        self.export_btn.setText(t("export_csv"))
+        self.open_folder_btn.setText(t("results_folder"))
+        self.sec_target.setText(t("sec_target"))
+        self.lbl_launcher.setText(t("lbl_launcher"))
+        self.lbl_instance.setText(t("lbl_instance"))
+        self.lbl_gamedir.setText(t("lbl_gamedir"))
+        self.lbl_process.setText(t("lbl_process"))
+        self.refresh_proc.setText(t("refresh"))
+        self.sec_checks.setText(t("sec_checks"))
+        self.chk_instance.setText(t("chk_instance"))
+        self.chk_process.setText(t("chk_process"))
+        self.chk_memory.setText(t("chk_memory"))
+        self.chk_deep.setText(t("chk_deep"))
+        self.chk_histogram.setText(t("chk_histogram"))
+        self.chk_ntfs.setText(t("chk_ntfs"))
+        self.chk_ntfs.setToolTip(t("tip_ntfs"))
+        self.chk_full_mft.setText(t("chk_full_mft"))
+        self.chk_full_mft.setToolTip(t("tip_full_mft"))
+        self.chk_prefetch.setText(t("chk_prefetch"))
+        self.chk_loose.setText(t("chk_loose"))
+        self.scan_btn.setText(t("scan"))
+        self.cancel_btn.setText(t("cancel"))
+        self.note_label.setText(t("note"))
+        self.risk_title.setText(t("risk_title"))
+        self.filter_box.blockSignals(True)
+        for i, label in enumerate(t("filter")):
+            self.filter_box.setItemText(i, label)
+        self.filter_box.blockSignals(False)
+        self.tabs.setTabText(0, t("tab_findings"))
+        self.tabs.setTabText(1, t("tab_activity"))
+        self.table.setHorizontalHeaderLabels(t("cols"))
+        for i in range(self.launcher_box.count()):
+            data = self.launcher_box.itemData(i)
+            if data and data.get("Id") == "custom":
+                self.launcher_box.setItemText(i, t("launcher_custom"))
+        self._apply_chrome()
+        self._rebuild_grid()
+        self._render_count()
+        self._render_status()
+        if self._risk_state is not None:
+            self._set_risk(*self._risk_state)
+
     # ------------------------------------------------------------ chrome
     def _apply_chrome(self):
         if self.is_admin:
-            self.admin_text.setText("Running as root - deep recovery on")
+            self.admin_text.setText(self._t("admin_root"))
             self.admin_text.setStyleSheet("font-size: 11px; color: #24603A;")
             self.admin_badge.setStyleSheet(
                 "QFrame#AdminBadge { background: #EAF4EC; border: 1px solid #BFDCC6; border-radius: 3px; }"
             )
             self.admin_badge.setObjectName("AdminBadge")
         else:
-            self.admin_text.setText("Not root - deep recovery off")
+            self.admin_text.setText(self._t("admin_user"))
             self.admin_text.setStyleSheet("font-size: 11px; color: #8A5A00;")
             self.admin_badge.setStyleSheet(
                 "QFrame#AdminBadge { background: #FFF4E5; border: 1px solid #F2C88B; border-radius: 3px; }"
@@ -588,7 +892,10 @@ class MainWindow(QMainWindow):
         self.launcher_box.blockSignals(True)
         self.launcher_box.clear()
         for l in launchers:
-            self.launcher_box.addItem(l["Label"], l)
+            label = l["Label"]
+            if l.get("Id") == "custom":
+                label = self._t("launcher_custom")
+            self.launcher_box.addItem(label, l)
         self.launcher_box.blockSignals(False)
         if self.launcher_box.count() > 0:
             self.launcher_box.setCurrentIndex(0)
@@ -597,7 +904,7 @@ class MainWindow(QMainWindow):
         start = initial if initial and os.path.isdir(initial) else os.path.expanduser("~")
         folder = QFileDialog.getExistingDirectory(
             self,
-            "Select the Minecraft game directory - the folder that contains logs/ and mods/",
+            self._t("dialog_pick_title"),
             start,
             QFileDialog.ShowDirsOnly,
         )
@@ -648,10 +955,10 @@ class MainWindow(QMainWindow):
         if folder:
             self.custom_path = folder
             self._update_instances()
-            self.status_text.setText(f"Custom game directory: {folder}")
+            self._set_status("status_custom", path=folder)
         elif self.custom_path:
             self._update_instances()
-            self.status_text.setText(f"Custom game directory: {self.custom_path}")
+            self._set_status("status_custom", path=self.custom_path)
         else:
             self.suppress = True
             self.instance_box.clear()
@@ -665,9 +972,7 @@ class MainWindow(QMainWindow):
                     if data and data.get("Id") == prev:
                         self.launcher_box.setCurrentIndex(i)
                         break
-            self.status_text.setText(
-                "Custom: press Browse to pick the folder that contains logs/ and mods/"
-            )
+            self._set_status("status_custom_hint")
 
     def _on_instance_changed(self, _idx):
         if self.suppress:
@@ -703,7 +1008,7 @@ class MainWindow(QMainWindow):
             l = self.launcher_box.currentData()
             if l and l.get("Id") == "custom":
                 self._update_instances()
-            self.status_text.setText(f"Game directory: {folder}")
+            self._set_status("status_game_dir", path=folder)
 
     def _update_processes(self):
         self.suppress = True
@@ -722,9 +1027,7 @@ class MainWindow(QMainWindow):
 
     def _refresh_processes(self):
         self._update_processes()
-        self.status_text.setText(
-            f"Found {self.process_box.count()} java process(es)"
-        )
+        self._set_status("status_procs", n=self.process_box.count())
 
     def _on_process_changed(self, _idx):
         if self.suppress:
@@ -733,7 +1036,7 @@ class MainWindow(QMainWindow):
         if p and p.get("GameDir"):
             if os.path.isdir(p["GameDir"]):
                 self.path_box.setText(p["GameDir"])
-            self.status_text.setText(f"Targeting PID {p['Pid']}")
+            self._set_status("status_target", pid=p["Pid"])
 
     # ------------------------------------------------------------ results
     def _filter_pass(self, f):
@@ -767,9 +1070,9 @@ class MainWindow(QMainWindow):
         row = self.table.rowCount()
         self.table.insertRow(row)
         values = [
-            f.get("Severity", ""),
+            self._display_severity(f.get("Severity", "")),
             f.get("Weight", ""),
-            f.get("Category", ""),
+            self._display_category(f.get("Category", "")),
             f.get("Title", ""),
             f.get("Evidence", ""),
             f.get("Source", ""),
@@ -805,6 +1108,7 @@ class MainWindow(QMainWindow):
     def _set_risk(self, risk, score):
         from PySide6.QtGui import QColor
 
+        self._risk_state = (risk, score)
         bg, fg = _RISK_COLORS.get(risk, ("#F2F4F7", "#101828"))
         self.risk_badge.setStyleSheet(
             f"QFrame#RiskBadge {{ background: {bg}; border-radius: 4px; border: none; }}"
@@ -812,7 +1116,10 @@ class MainWindow(QMainWindow):
         self.risk_text.setStyleSheet(
             f"font-size: 13px; font-weight: 600; color: {fg};"
         )
-        self.risk_text.setText(f"{risk} ({score})")
+        if risk == "Running":
+            self.risk_text.setText(self._display_risk(risk))
+        else:
+            self.risk_text.setText(f"{self._display_risk(risk)} ({score})")
 
         # Colour the tabs' active indicator/text by the current severity.
         if risk in _RISK_COLORS:
@@ -858,7 +1165,8 @@ class MainWindow(QMainWindow):
         if new:
             last = new[-1]
             if last:
-                self.status_text.setText(last)
+                self._status_state = ("raw", {"text": last})
+                self._render_status()
 
     def _read_new_findings(self):
         if not self.bus:
@@ -911,28 +1219,24 @@ class MainWindow(QMainWindow):
                 with open(summary_path, "r", encoding="utf-8") as f:
                     s = json.load(f)
                 self._set_risk(s.get("Risk", "Unknown"), int(s.get("Score", 0)))
-                self.count_text.setText(
-                    f"{s.get('Total', 0)} findings - {s.get('Critical', 0)} critical - "
-                    f"{s.get('High', 0)} high - {s.get('Medium', 0)} medium - "
-                    f"{s.get('Low', 0)} low - {s.get('Seconds', 0)}s"
-                )
+                self._set_count("summary", summary=s)
                 loaded = True
             except (OSError, ValueError, TypeError):
                 loaded = False
         if not loaded:
-            self.count_text.setText(f"{len(self.findings)} finding(s)")
+            self._set_count("plain", n=len(self.findings))
             self._set_risk("Unknown", 0)
         if reason:
-            self.status_text.setText(reason)
+            self._set_status(reason)
 
     def _on_tick(self):
         self._read_new_log()
         self._read_new_findings()
         if self.worker_thread is not None and not self.worker_thread.is_alive():
             reason = (
-                "Scan cancelled"
+                "status_cancelled"
                 if (self.cancel_event is not None and self.cancel_event.is_set())
-                else "Scan complete"
+                else "status_complete"
             )
             self._complete_scan(reason)
 
@@ -944,8 +1248,8 @@ class MainWindow(QMainWindow):
         if not instance_dir and pid == 0:
             QMessageBox.information(
                 self,
-                "Nothing to scan",
-                "Pick a game directory or a running Minecraft process first.",
+                self._t("dialog_nothing_title"),
+                self._t("dialog_nothing_text"),
             )
             return
 
@@ -967,7 +1271,7 @@ class MainWindow(QMainWindow):
         try:
             os.makedirs(self.bus, exist_ok=True)
         except OSError as e:
-            self.status_text.setText(f"Could not start job: {e}")
+            self._set_status("status_start_failed", err=str(e))
             return
 
         self.findings = []
@@ -975,14 +1279,13 @@ class MainWindow(QMainWindow):
         self.activity.clear()
         self.log_seen = 0
         self.find_seen = 0
-        self.count_text.setText("Scanning...")
+        self._set_count("scanning")
         self._set_risk("Running", 0)
-        self.risk_text.setText("scanning")
 
         self.scan_btn.setEnabled(False)
         self.cancel_btn.setEnabled(True)
         self.busy_bar.setVisible(True)
-        self.status_text.setText("Starting scan...")
+        self._set_status("status_starting")
 
         self.cancel_event = threading.Event()
         try:
@@ -1000,7 +1303,7 @@ class MainWindow(QMainWindow):
             )
             self.worker_thread.start()
         except Exception as e:  # noqa: BLE001
-            self.status_text.setText(f"Could not start job: {e}")
+            self._set_status("status_start_failed", err=str(e))
             self.scan_btn.setEnabled(True)
             self.cancel_btn.setEnabled(False)
             self.busy_bar.setVisible(False)
@@ -1012,7 +1315,7 @@ class MainWindow(QMainWindow):
             self.cancel_event.set()
         if self.worker_thread is not None:
             self.worker_thread.join(timeout=0.2)
-        self._complete_scan("Scan cancelled")
+        self._complete_scan("status_cancelled")
 
     # ------------------------------------------------------------ actions
     def _open_results_folder(self):
@@ -1024,7 +1327,7 @@ class MainWindow(QMainWindow):
 
     def _export_csv(self):
         if not self.findings:
-            QMessageBox.information(self, "Export", "Nothing to export yet.")
+            QMessageBox.information(self, self._t("export_title"), self._t("export_empty"))
             return
         try:
             os.makedirs(self.bus_root, exist_ok=True)
@@ -1060,7 +1363,7 @@ class MainWindow(QMainWindow):
                     )
             QDesktopServices.openUrl(QUrl.fromLocalFile(out))
         except Exception as e:  # noqa: BLE001
-            QMessageBox.warning(self, "Export failed", str(e))
+            QMessageBox.warning(self, self._t("export_failed"), str(e))
 
     def closeEvent(self, event):
         if self.cancel_event is not None:
