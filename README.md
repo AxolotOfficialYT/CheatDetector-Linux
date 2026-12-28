@@ -13,8 +13,10 @@ a local, read-only review tool for Minecraft installations and running game
 processes. Built for checking whether a machine/instance is running injected or
 mod-based cheats.
 
-No network access. No files are modified. Everything is written to
-`/tmp/mc-integrity-scanner/<timestamp>/` (or `$TMPDIR/mc-integrity-scanner`).
+The scanner itself makes no network calls and modifies no files. Everything is
+written to `/tmp/mc-integrity-scanner/<timestamp>/` (or
+`$TMPDIR/mc-integrity-scanner`). `run.sh` may download missing dependencies on
+first launch.
 
 > **Consent:** run this only on machines you own or are explicitly permitted to
 > inspect. It reads game files, process memory and disk metadata (Trash,
@@ -23,17 +25,25 @@ No network access. No files are modified. Everything is written to
 ## Requirements
 
 - Linux with Python 3.10+ (developed on Python 3.14)
-- PySide6 (`pip install -r requirements.txt` or your distro package)
-- Optional: a JDK (`jcmd`) for JVM introspection, `debugfs` (e2fsprogs) for the
-  full deleted-inode scan
+- PySide6 — `./run.sh` installs it automatically into
+  `~/.local/share/cheatdetector/venv` if missing (pip first, then your distro
+  package manager)
+- Optional: a JDK (`jcmd`) for JVM introspection and `debugfs` (e2fsprogs) for
+  the full deleted-inode scan — `./run.sh` tries to install them too if missing
 
 ## Running
 
 ```bash
 ./run.sh
-# or
+# or, with PySide6 already installed:
 python3 -m cheatdetector
 ```
+
+`run.sh` auto-installs missing PySide6 (and the optional `jcmd`/`debugfs`
+packages) using pip or the system package manager. It needs network access only
+for that first-time dependency install; if the install isn't possible it
+continues with what is available (or exits with instructions if PySide6 is
+still missing).
 
 Headless self-test:
 
