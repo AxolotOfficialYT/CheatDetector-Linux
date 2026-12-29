@@ -6,7 +6,7 @@
 
 By **Frisky** (Discord: `axolot_officialyt`).
 
-Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Contributions welcome.
+Licensed under the [GNU Affero General Public License v3.0](LICENSE). Contributions welcome.
 
 Linux port of [CheatDetector](https://github.com/AxolotOfficialYT/CheatDetector):
 a local, read-only review tool for Minecraft installations and running game
@@ -213,4 +213,4 @@ report it privately — see [SECURITY.md](SECURITY.md).
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Frisk. Not affiliated with Mojang or Microsoft.
+[GNU Affero General Public License v3.0](LICENSE) © 2026 Frisk. Not affiliated with Mojang or Microsoft.
